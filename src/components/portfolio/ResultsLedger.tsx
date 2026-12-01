@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Activity, BarChart3, Gauge, Layers, TrendingUp } from 'lucide-react';
+import { Activity, Gauge, Layers, TrendingUp } from 'lucide-react';
 import { CountUp } from '../CountUp';
 import { Reveal } from '../Reveal';
 
@@ -132,13 +132,11 @@ export const ResultsLedger: React.FC = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <Reveal>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C61A1A]">
-                <BarChart3 className="h-3.5 w-3.5" /> Measured Outcomes
-              </div>
+              <span className="dz-kicker">Measured outcomes</span>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                The Numbers Come With <span className="text-[#C61A1A]">Receipts.</span>
+                The Numbers Come With <span className="dz-accent-serif">Receipts.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
@@ -174,10 +172,6 @@ export const ResultsLedger: React.FC = () => {
 
               <div className="relative flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.16em] ring-1 ring-white/25">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-70" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
-                  </span>
                   Growth multiple
                 </span>
                 <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-white/55">
@@ -262,8 +256,7 @@ export const ResultsLedger: React.FC = () => {
                   <Activity className="h-3.5 w-3.5 text-[#C61A1A]" />
                   Campaign engine
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-red-100 bg-red-50 px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-[#C61A1A]">
-                  <span className="h-1 w-1 rounded-full bg-[#C61A1A] animate-pulse" />
+                <span className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-slate-300">
                   Live
                 </span>
               </div>

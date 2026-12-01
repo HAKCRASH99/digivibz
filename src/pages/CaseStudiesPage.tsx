@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, FileText, Layers, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Layers, ShieldCheck } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
 import { VersusSection } from '../components/versus/VersusSection';
 import { Magnetic, WordReveal } from '../components/fx/FxKit';
@@ -57,7 +57,6 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenAudit })
             className="pointer-events-none absolute right-[4%] top-1/4 -z-10 h-[440px] w-[440px] rounded-full opacity-50 blur-3xl"
             style={{
               background: 'radial-gradient(circle, rgba(198,26,26,0.10) 0%, transparent 70%)',
-              animation: 'dz-drift 15s ease-in-out infinite',
             }}
           />
         )}
@@ -66,18 +65,15 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenAudit })
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-6">
             {/* copy */}
             <div className="space-y-5 lg:col-span-5">
-              <motion.div
-                {...rise(0.05)}
-                className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#C61A1A] shadow-2xs"
-              >
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C61A1A]" />
-                Case Studies · The Proof Files
+              <motion.div {...rise(0.05)}>
+                <span className="dz-kicker">Case studies · the proof files</span>
               </motion.div>
 
               <WordReveal
                 as="h1"
                 text="Every Case. Closed With Proof."
                 highlight="Closed With Proof."
+                accent="serif"
                 delay={0.12}
                 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-[46px]"
               />
@@ -114,12 +110,12 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenAudit })
                 className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-slate-500 sm:text-sm"
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Layers className="h-4 w-4 text-[#C61A1A]" />
+                  <Layers className="h-4 w-4 text-slate-400" />
                   {industries} industries · {resultsCount} measured results
                 </span>
                 <span className="hidden h-4 w-px bg-slate-200 sm:inline" />
                 <span className="inline-flex items-center gap-1 font-medium">
-                  <ShieldCheck className="h-4 w-4 text-[#C61A1A]" />
+                  <ShieldCheck className="h-4 w-4 text-slate-400" />
                   Every figure verified on the client account
                 </span>
               </motion.div>
@@ -140,12 +136,9 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenAudit })
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:gap-10 lg:px-8">
           <div className="shrink-0">
             <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-slate-400">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C61A1A]" />
               Summary of findings
             </div>
-            <div className="mt-1.5 text-[10px] font-semibold text-slate-400">
-              All figures measured on client accounts
-            </div>
+            <div className="mt-1.5 h-px w-16 bg-slate-300" />
           </div>
 
           <div className="grid flex-1 grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
@@ -158,8 +151,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenAudit })
                 <div className="text-2xl font-extrabold leading-none tabular-nums text-slate-900 sm:text-[28px]">
                   {stat.value}
                 </div>
-                <div className="mt-1.5 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-slate-500">
-                  <span className="h-1 w-1 rotate-45 bg-[#C61A1A]" />
+                <div className="mt-1.5 text-[9px] font-bold uppercase tracking-widest text-slate-500">
                   {stat.label}
                 </div>
               </Reveal>
@@ -210,9 +202,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenAudit })
 
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white">
-              <FileText className="h-3.5 w-3.5" /> The next file
-            </span>
+            <span className="dz-kicker dz-kicker--light">The next file</span>
           </Reveal>
           <Reveal delay={0.06}>
             <h2 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl">

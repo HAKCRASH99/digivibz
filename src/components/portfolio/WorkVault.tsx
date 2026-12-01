@@ -73,7 +73,7 @@ const VaultCard: React.FC<{
 
     {/* story */}
     <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-      <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-red-300">
+      <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/55">
         {study.industry.split('/')[0].trim()}
       </span>
       <h3 className="mt-1.5 line-clamp-3 text-[14px] font-bold leading-snug text-white sm:text-[15px]">
@@ -91,7 +91,7 @@ const VaultCard: React.FC<{
 
       <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2.5">
         <span className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-white/75">Open case file</span>
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#C61A1A] text-white transition-transform duration-300 group-hover:rotate-45">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-all duration-300 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-slate-900">
           <ArrowUpRight className="h-3.5 w-3.5" />
         </span>
       </div>
@@ -216,12 +216,9 @@ export const WorkVault: React.FC = () => {
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <div className="flex items-end justify-between gap-8">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#C61A1A]">
-                    <FolderOpen className="h-3.5 w-3.5" />
-                    The Vault · {TOTAL} Case Files
-                  </div>
+                  <span className="dz-kicker">The Vault · {TOTAL} case files</span>
                   <h2 className="mt-3 text-[28px] font-extrabold tracking-tight text-slate-900 xl:text-[34px]">
-                    Scroll Through <span className="text-[#C61A1A]">the Work.</span>
+                    Scroll Through <span className="dz-accent-serif">the Work.</span>
                   </h2>
                 </div>
                 <div className="hidden max-w-[18rem] text-right md:block">
@@ -230,7 +227,7 @@ export const WorkVault: React.FC = () => {
                   </p>
                   <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
                     Scroll to travel
-                    <ChevronRight className="h-3.5 w-3.5 animate-pulse text-[#C61A1A]" />
+                    <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
                   </div>
                 </div>
               </div>
@@ -275,7 +272,6 @@ export const WorkVault: React.FC = () => {
             <div className="mx-auto flex max-w-7xl items-end justify-between gap-6 px-6 lg:px-8">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C61A1A]" />
                   Now showing · File {pad(active + 1)} / {pad(TOTAL)}
                 </div>
                 <p className="mt-1 truncate text-[15px] font-extrabold text-slate-900 xl:text-base">
@@ -325,12 +321,9 @@ export const WorkVault: React.FC = () => {
       {/* ================================== rail: phones + reduced motion */}
       <div className={`${reduce ? '' : 'lg:hidden '}py-14 md:py-16`}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#C61A1A]">
-            <FolderOpen className="h-3.5 w-3.5" />
-            The Vault · {TOTAL} Case Files
-          </div>
+          <span className="dz-kicker">The Vault · {TOTAL} case files</span>
           <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            Scroll Through <span className="text-[#C61A1A]">the Work.</span>
+            Scroll Through <span className="dz-accent-serif">the Work.</span>
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
             Every file is a full growth story — the challenge, the build, and the measured result. Drag to browse, tap to open.

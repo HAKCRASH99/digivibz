@@ -130,11 +130,10 @@ export const ContactForm: React.FC = () => {
       {/* docket header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE6D2] bg-[#F8F1E2] px-5 py-2.5 sm:px-6">
         <span className="inline-flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-slate-500">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C61A1A]" />
           Intake form · IN-01
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-2.5 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-[#C61A1A]">
-          <CheckCircle className="h-3 w-3" /> Free · no obligation
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
+          <CheckCircle className="h-3 w-3 text-slate-400" /> Free · no obligation
         </span>
       </div>
 
@@ -186,8 +185,7 @@ export const ContactForm: React.FC = () => {
                 and reach out within <span className="font-semibold text-slate-900">24–48 hours</span> at{' '}
                 <span className="font-semibold text-slate-900">{form.email}</span>.
               </p>
-              <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-4 py-2 text-xs font-semibold text-[#C61A1A]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C61A1A]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600">
                 {services.length} service{services.length === 1 ? '' : 's'} queued for review
               </div>
               <div>

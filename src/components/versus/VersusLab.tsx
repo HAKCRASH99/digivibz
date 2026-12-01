@@ -89,29 +89,17 @@ const StageFlow: React.FC<{
     >
       {/* panel head */}
       <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="relative flex h-2 w-2 shrink-0">
-            {modern && (
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C61A1A] opacity-60" />
-            )}
-            <span
-              className={`relative inline-flex h-2 w-2 rounded-full ${
-                modern ? 'bg-[#C61A1A]' : 'bg-slate-300'
-              }`}
-            />
-          </span>
-          <span
-            className={`truncate font-mono uppercase tracking-[0.16em] ${
-              compact ? 'text-[9px]' : 'text-[10px]'
-            } ${modern ? 'font-bold text-slate-700' : 'font-semibold text-slate-500'}`}
-          >
-            {modern ? 'Compounding system' : 'Leaky funnel'}
-          </span>
+        <span
+          className={`truncate font-semibold uppercase tracking-[0.14em] ${
+            compact ? 'text-[9.5px]' : 'text-[10px]'
+          } ${modern ? 'text-slate-700' : 'text-slate-500'}`}
+        >
+          {modern ? 'Compounding system' : 'Leaky funnel'}
         </span>
         <span
-          className={`shrink-0 font-mono uppercase tracking-[0.14em] ${
-            compact ? 'text-[8px]' : 'text-[9px]'
-          } ${modern ? 'text-[#C61A1A]' : 'text-slate-500'}`}
+          className={`shrink-0 text-[9px] font-bold uppercase tracking-[0.16em] ${
+            modern ? 'text-[#C61A1A]' : 'text-slate-400'
+          }`}
         >
           {modern ? 'after' : 'before'}
         </span>
@@ -193,16 +181,7 @@ const SideCopy: React.FC<{
   const modern = tone === 'modern';
   return (
     <div className="flex flex-col">
-      <span
-        className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] ${
-          modern
-            ? 'border-white/25 bg-white/10 text-white'
-            : 'border-slate-200 bg-white text-slate-500'
-        }`}
-      >
-        <span
-          className={`h-1.5 w-1.5 rounded-full ${modern ? 'bg-white' : 'bg-slate-400'}`}
-        />
+      <span className={modern ? 'dz-kicker dz-kicker--light' : 'dz-kicker dz-kicker--ink'}>
         {side.label}
       </span>
 
@@ -215,15 +194,12 @@ const SideCopy: React.FC<{
       </h3>
 
       {modern && outcome ? (
-        <div className="mt-4 flex w-fit items-center gap-2.5 rounded-xl border border-white/25 bg-white px-3.5 py-2.5 shadow-[0_18px_40px_-22px_rgba(80,1,1,0.8)]">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-[#C61A1A]">
-            <Sparkles className="h-4 w-4" />
+        <div className="mt-4 flex w-fit items-baseline gap-2.5 border-l-2 border-white/60 pl-3.5">
+          <span className="text-2xl font-extrabold tracking-tight tabular-nums text-white">
+            {outcome.value}
           </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-xl font-extrabold tracking-tight text-[#C61A1A]">
-              {outcome.value}
-            </span>
-            <span className="text-[10px] font-bold text-slate-600">{outcome.label}</span>
+          <span className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-white/70">
+            {outcome.label}
           </span>
         </div>
       ) : null}
@@ -434,10 +410,7 @@ export const VersusLab: React.FC<VersusLabProps> = ({
         {/* header */}
         <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-700 shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C61A1A] animate-pulse" />
-              {eyebrow}
-            </span>
+            <span className="dz-kicker">{eyebrow}</span>
           </Reveal>
           <Reveal delay={0.06}>
             <h2 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
@@ -596,7 +569,7 @@ export const VersusLab: React.FC<VersusLabProps> = ({
               {hint && !interacted && !reduce && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-full bg-white/40 animate-ping motion-reduce:animate-none"
+                  className="pointer-events-none absolute -inset-2 rounded-full border border-white/50"
                 />
               )}
               <MoveHorizontal className="relative h-4 w-4" />

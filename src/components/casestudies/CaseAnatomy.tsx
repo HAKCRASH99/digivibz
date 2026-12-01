@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, Search, Settings2, ShieldCheck, TrendingUp } from 'lucide-react';
+import { Search, Settings2, TrendingUp } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { INSIDE_EVERY_STUDY } from '../../data/caseStudiesContent';
 
@@ -84,11 +84,6 @@ const Evidence: React.FC<{ index: number }> = ({ index }) => {
         />
         <circle cx="118" cy="3" r="2.5" fill="#C61A1A" />
       </svg>
-      <div className="mt-1 flex items-center justify-between font-mono text-[6.5px] font-bold uppercase tracking-[0.14em] text-slate-400">
-        <span>Leads</span>
-        <span>Cost / lead</span>
-        <span>Revenue</span>
-      </div>
     </div>
   );
 };
@@ -110,13 +105,11 @@ export const CaseAnatomy: React.FC = () => {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <Reveal>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C61A1A]">
-              <FileText className="h-3.5 w-3.5" /> Anatomy of a case file
-            </div>
+            <span className="dz-kicker">Anatomy of a case file</span>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Same method. <span className="text-[#C61A1A]">Evidence at every step.</span>
+              Same method. <span className="dz-accent-serif">Evidence at every step.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.14}>
@@ -131,9 +124,6 @@ export const CaseAnatomy: React.FC = () => {
           <span className="absolute -top-2 left-5 z-10 inline-flex h-7 items-center rounded-t-xl border border-b-0 border-[#E7DCC6] bg-[#F5EDDD] px-4 font-mono text-[9px] font-extrabold uppercase tracking-[0.18em] text-slate-500 sm:left-8">
             The method file
           </span>
-          <span className="absolute -top-1 right-4 z-10 hidden rotate-3 rounded border border-red-200 bg-white px-2.5 py-1 font-mono text-[8px] font-extrabold uppercase tracking-[0.16em] text-[#C61A1A] sm:inline-flex">
-            Protocol · 5D
-          </span>
 
           <div className="relative rounded-3xl border border-[#E7DCC6] bg-[#F5EDDD] p-3 pt-8 shadow-[0_30px_70px_-50px_rgba(15,23,42,0.45)] sm:p-5 sm:pt-9">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3 sm:gap-4">
@@ -141,24 +131,17 @@ export const CaseAnatomy: React.FC = () => {
                 const Icon = ICONS[i];
                 return (
                   <Reveal key={item.number} delay={i * 0.08} className="h-full">
-                    <article className="group relative flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-[0_10px_30px_-26px_rgba(15,23,42,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-[0_20px_40px_-30px_rgba(198,26,26,0.35)] sm:p-5">
-                      <span className="absolute right-4 top-4 h-2 w-2 rounded-full bg-[#C61A1A]/20 transition-colors group-hover:bg-[#C61A1A]" />
-
+                    <article className="group relative flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-[0_10px_30px_-26px_rgba(15,23,42,0.5)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-slate-400 hover:shadow-[0_24px_44px_-32px_rgba(15,23,42,0.5)] sm:p-5">
                       <div className="flex items-center justify-between gap-2 border-b border-dashed border-slate-200 pb-2.5">
                         <span className="font-mono text-[8px] font-extrabold uppercase tracking-[0.2em] text-slate-400">
                           Exhibit {EXHIBIT_LETTERS[i]}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-full border border-red-200 px-2 py-0.5 text-[7.5px] font-extrabold uppercase tracking-widest text-[#C61A1A]">
-                          <ShieldCheck className="h-2.5 w-2.5" /> Sealed
-                        </span>
+                        <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-slate-300" />
                       </div>
 
                       <div className="mt-3.5 flex items-center gap-2.5">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-[#C61A1A]">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors duration-300 group-hover:border-[#C61A1A] group-hover:bg-[#C61A1A] group-hover:text-white">
                           <Icon className="h-4 w-4" />
-                        </span>
-                        <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-slate-400">
-                          {item.number} / 03
                         </span>
                       </div>
 
@@ -179,8 +162,7 @@ export const CaseAnatomy: React.FC = () => {
             </div>
 
             <div className="mt-4 flex items-center justify-between px-1 font-mono text-[8px] font-bold uppercase tracking-[0.18em] text-slate-400">
-              <span>DIGIVIBZ · Case protocol</span>
-              <span>3 exhibits · every file</span>
+              <span>DIGIVIBZ · case protocol</span>
             </div>
           </div>
 

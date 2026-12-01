@@ -83,11 +83,11 @@ const ProjectSpread: React.FC<{ project: PortfolioProject; index: number }> = ({
                   <ProjectMockup
                     variant={project.variant}
                     metric={project.metric.value}
-                    url={project.variant === 'finance' ? 'atlasfinancial.com' : 'northbridgelegal.com'}
+                    url={project.url}
                     className="transition-transform duration-700 group-hover:scale-[1.015]"
                   />
                   <span className="absolute -top-2 right-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-slate-600 shadow-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C61A1A] animate-pulse" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C61A1A]" />
                     Live rebuild
                   </span>
                 </div>
@@ -97,8 +97,8 @@ const ProjectSpread: React.FC<{ project: PortfolioProject; index: number }> = ({
                 <span className="font-mono text-[8.5px] font-bold uppercase tracking-[0.16em] text-slate-400">
                   Website · Funnel · Campaigns
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[8.5px] font-bold uppercase tracking-[0.16em] text-[#C61A1A]">
-                  <span className="h-1 w-1 rounded-full bg-[#C61A1A]" />
+                <span className="inline-flex items-center gap-1.5 text-[8.5px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                  <span className="h-1 w-1 rounded-full bg-slate-300" />
                   Rebuilt end-to-end
                 </span>
               </div>
@@ -122,12 +122,12 @@ const ProjectSpread: React.FC<{ project: PortfolioProject; index: number }> = ({
                 {project.description}
               </p>
 
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {['Website rebuild', 'Conversion funnel', 'AI-driven campaigns'].map((tag) => (
-                  <li
-                    key={tag}
-                    className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-slate-500"
-                  >
+              <ul className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-t border-dashed border-slate-200 pt-3.5 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                {project.tags.map((tag, i) => (
+                  <li key={tag} className="flex items-center gap-2.5">
+                    {i > 0 && (
+                      <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-slate-300" />
+                    )}
                     {tag}
                   </li>
                 ))}
@@ -161,8 +161,7 @@ const ProjectSpread: React.FC<{ project: PortfolioProject; index: number }> = ({
             <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] text-slate-400">
               DIGIVIBZ / Case file {String(index + 1).padStart(2, '0')}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#C61A1A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C61A1A]" />
+            <span className="inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-slate-400">
               Measured
             </span>
           </div>
@@ -208,7 +207,6 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
             className="absolute top-1/4 right-[8%] w-[420px] h-[420px] rounded-full -z-10 pointer-events-none opacity-50 blur-3xl"
             style={{
               background: 'radial-gradient(circle, rgba(198,26,26,0.10) 0%, transparent 70%)',
-              animation: 'dz-drift 14s ease-in-out infinite',
             }}
           />
         )}
@@ -217,18 +215,15 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 lg:items-center">
             {/* ---------------------------------------------------- copy */}
             <div className="lg:col-span-5 space-y-5">
-              <motion.div
-                {...rise(0.05)}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-red-200 text-xs font-bold text-[#C61A1A] uppercase tracking-widest shadow-2xs"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C61A1A] animate-pulse" />
-                Portfolio
+              <motion.div {...rise(0.05)}>
+                <span className="dz-kicker">Portfolio — selected work</span>
               </motion.div>
 
               <WordReveal
                 as="h1"
                 text="The Work Behind Real Business Growth"
                 highlight="Real Business Growth"
+                accent="serif"
                 delay={0.12}
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-extrabold text-slate-900 tracking-tight leading-[1.14]"
               />
@@ -253,7 +248,7 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
                 className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-slate-500"
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4 text-[#C61A1A]" />
+                  <TrendingUp className="w-4 h-4 text-slate-400" />
                   <strong className="text-slate-800">4X</strong>&nbsp;avg revenue growth
                 </span>
                 <span className="hidden sm:inline w-px h-4 bg-slate-200" />
@@ -287,16 +282,17 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
                     {RESULTS_BOARD.map((row) => (
                       <div
                         key={`${pass}-${row.label}`}
-                        className="flex shrink-0 items-center gap-3 border-r border-slate-200/80 px-5 py-3.5 sm:px-7"
+                        className="flex shrink-0 items-baseline gap-2.5 border-r border-slate-200/70 px-6 py-3.5 sm:px-8"
                       >
-                        <span className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
                           {row.label}
                         </span>
+                        <span
+                          aria-hidden="true"
+                          className="h-1 w-1 rotate-45 bg-[#C61A1A]/60"
+                        />
                         <span className="text-sm font-extrabold tabular-nums text-[#C61A1A]">
-                          {row.value.toFixed(1)}X
-                        </span>
-                        <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                          growth
+                          {row.value.toFixed(1)}×
                         </span>
                       </div>
                     ))}
@@ -326,13 +322,11 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <Reveal>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-red-50 text-[#C61A1A] rounded-full text-xs font-semibold uppercase tracking-wider">
-                  <TrendingUp className="w-3.5 h-3.5" /> Client Projects
-                </div>
+                <span className="dz-kicker">Client projects</span>
               </Reveal>
               <Reveal delay={0.08}>
                 <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                  Selected <span className="text-[#C61A1A]">Client Work</span>
+                  Selected <span className="dz-accent-serif">Client Work</span>
                 </h2>
               </Reveal>
             </div>
@@ -362,15 +356,13 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
       <section id="growth-system" className="py-14 md:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <Reveal>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-red-50 text-[#C61A1A] rounded-full text-xs font-semibold uppercase tracking-wider">
-                <Activity className="w-3.5 h-3.5" /> The System Behind The Results
-              </div>
+            <Reveal className="flex justify-center">
+              <span className="dz-kicker">The system behind the results</span>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 How We Drive Consistent{' '}
-                <span className="text-[#C61A1A]">Business Growth</span>
+                <span className="dz-accent-serif">Business Growth</span>
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
@@ -386,14 +378,9 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
           <Reveal delay={0.1} className="mt-10">
             <div className="dz-spot relative rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_-32px_rgba(15,23,42,0.22)] overflow-hidden">
               <div className="flex items-center justify-between px-5 sm:px-6 pt-5">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#C61A1A] animate-pulse" />
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
-                    5D Growth Pipeline
-                  </span>
-                </div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#C61A1A] bg-red-50 border border-red-200 px-2.5 py-1 rounded-full">
-                  Repeatable
+                <span className="dz-kicker">5D growth pipeline</span>
+                <span className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                  Repeatable · client after client
                 </span>
               </div>
 
@@ -482,12 +469,12 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
                       className={`rounded-xl border p-4 transition-all cursor-default ${
                         active
                           ? 'border-[#C61A1A] bg-red-50/50 shadow-sm'
-                          : 'border-slate-200 bg-white hover:border-red-200'
+                          : 'border-slate-200 bg-white hover:border-slate-400'
                       }`}
                     >
                       <span
                         className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                          active ? 'bg-[#C61A1A] text-white' : 'bg-red-50 text-[#C61A1A]'
+                          active ? 'bg-[#C61A1A] text-white' : 'bg-slate-100 text-slate-600'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -501,16 +488,20 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
             </div>
           </Reveal>
 
-          {/* closer band */}
+          {/* closer — an editorial pull quote rather than a second red block */}
           <Reveal delay={0.12} className="mt-8">
-            <div className="rounded-2xl bg-[#C61A1A] px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white text-[#C61A1A] text-xs font-bold uppercase tracking-widest shrink-0">
-                5D Growth Framework
-              </span>
-              <p className="text-sm sm:text-base font-semibold text-white leading-relaxed max-w-3xl">
+            <figure className="relative mx-auto max-w-3xl rounded-[24px] border border-slate-200 bg-white px-6 py-7 text-center shadow-[0_26px_60px_-48px_rgba(15,23,42,0.6)] sm:px-10 sm:py-8">
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-6 left-0 w-[3px] rounded-full bg-[#C61A1A] sm:inset-y-8"
+              />
+              <figcaption className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                5D Growth Framework · the promise
+              </figcaption>
+              <blockquote className="dz-annot mt-3 text-lg leading-[1.45] text-slate-800 sm:text-[22px]">
                 {GROWTH_SYSTEM_CLOSER}
-              </p>
-            </div>
+              </blockquote>
+            </figure>
           </Reveal>
         </div>
       </section>
@@ -524,13 +515,11 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
             {/* copy */}
             <div className="lg:col-span-6 space-y-4">
               <Reveal>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-red-200 text-[#C61A1A] rounded-full text-xs font-semibold uppercase tracking-wider">
-                  <Check className="w-3.5 h-3.5" /> The Experience
-                </div>
+                <span className="dz-kicker">The experience</span>
               </Reveal>
               <Reveal delay={0.08}>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-                  What Working With <span className="text-[#C61A1A]">Digivibz Feels Like</span>
+                  What Working With <span className="dz-accent-serif">Digivibz Feels Like</span>
                 </h2>
               </Reveal>
               <Reveal delay={0.14} className="space-y-3.5 pt-1">
@@ -552,15 +541,11 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
               <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-[0_20px_60px_-30px_rgba(15,23,42,0.25)]">
                 {/* header */}
                 <div className="flex items-center justify-between px-5 sm:px-6 pt-5">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#C61A1A] animate-pulse" />
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
-                      Project Pulse
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#C61A1A] bg-red-50 border border-red-200 px-2.5 py-1 rounded-full">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C61A1A] animate-pulse" />
-                    On Track
+                  <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                    Project pulse
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                    On track
                   </span>
                 </div>
 
@@ -595,7 +580,7 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
                                 }}
                                 className="flex items-start gap-2 text-sm text-slate-700"
                               >
-                                <span className="p-0.5 rounded-full bg-red-100 text-[#C61A1A] mt-0.5 shrink-0">
+                                <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 p-0.5 text-slate-500">
                                   <Check className="w-3 h-3" />
                                 </span>
                                 <span>{item}</span>
@@ -610,7 +595,7 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
 
                 {/* footer */}
                 <div className="px-5 sm:px-6 py-4 border-t border-slate-100 bg-slate-50/60 flex items-center gap-2.5">
-                  <Activity className="w-4 h-4 text-[#C61A1A] shrink-0" />
+                  <Activity className="w-4 h-4 text-slate-400 shrink-0" />
                   <p className="text-xs sm:text-sm font-semibold text-slate-600">
                     You always know what’s happening — and why.
                   </p>
@@ -641,7 +626,10 @@ export const PortfolioPage: React.FC<{ onOpenAudit: () => void }> = ({ onOpenAud
         />
         <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Reveal>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            <span className="dz-kicker dz-kicker--light">Next step</span>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <h2 className="mt-4 text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
               {PORTFOLIO_CTA.title}
             </h2>
           </Reveal>

@@ -42,6 +42,10 @@ export interface PortfolioProject {
   description: string;
   /** Which ProjectMockup layout to render (no photography yet). */
   variant: 'finance' | 'legal';
+  /** Work streams actually delivered — shown as chips under the spread. */
+  tags: string[];
+  /** Browser chrome shown on the mockup. */
+  url: string;
 }
 
 /** Featured client projects — previews for future case-study pages. */
@@ -54,6 +58,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       'Atlas Financial Consulting partnered with Digivibz to turn their digital presence into a reliable source of qualified business leads. Using our 5D Growth Framework, we optimized their website, refined their messaging, and built a conversion-focused digital marketing system. As a result, Atlas Financial saw a significant increase in qualified inquiries and consistent lead generation from their online channels.',
     variant: 'finance',
+    tags: ['Website rebuild', 'Message positioning', 'Lead-intent funnel'],
+    url: 'atlasfinancial.com',
   },
   {
     slug: 'northbridge-legal-advisors',
@@ -63,6 +69,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description:
       'Northbridge Legal Advisors partnered with Digivibz to transform their online presence into a consistent client acquisition channel. Through our 5D Growth Framework, we restructured their website, improved service positioning, and implemented a high-converting lead generation funnel supported by targeted digital marketing efforts. This resulted in a steady flow of qualified case inquiries and improved client conversion rates.',
     variant: 'legal',
+    tags: ['Service-page restructure', 'Case inquiry funnel', 'Search visibility'],
+    url: 'northbridgelegal.com',
   },
 ];
 

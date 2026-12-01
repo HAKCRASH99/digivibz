@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { WordReveal } from '../fx/FxKit';
 import type { CaseStudy } from '../../types';
@@ -73,13 +73,12 @@ export const CaseFiles: React.FC<CaseFilesProps> = ({ studies, onOpenAudit }) =>
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <Reveal>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C61A1A]">
-                <FileText className="h-3.5 w-3.5" /> The library · {studies.length} case files
-              </div>
+              <span className="dz-kicker">The library · {studies.length} case files</span>
             </Reveal>
             <WordReveal
               text="Open a file. Read the whole case."
               highlight="whole case."
+              accent="serif"
               delay={0.08}
               className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl md:text-4xl"
             />
@@ -92,15 +91,10 @@ export const CaseFiles: React.FC<CaseFilesProps> = ({ studies, onOpenAudit }) =>
           </div>
 
           <Reveal delay={0.1} className="hidden shrink-0 pb-1 text-right md:block">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
-              File room
-            </div>
-            <div className="mt-1 font-mono text-sm font-extrabold tabular-nums text-slate-700">
+            <div className="font-mono text-sm font-extrabold tabular-nums text-slate-700">
               CF-01 → CF-{String(studies.length).padStart(2, '0')}
             </div>
-            <div className="mt-1 text-[10px] font-semibold text-slate-400">
-              Every file verified on the client account
-            </div>
+            <div className="mt-1.5 ml-auto h-px w-24 bg-slate-200" />
           </Reveal>
         </div>
 
@@ -117,17 +111,14 @@ export const CaseFiles: React.FC<CaseFilesProps> = ({ studies, onOpenAudit }) =>
                     aria-pressed={active}
                     className={`relative shrink-0 rounded-xl px-3.5 py-2.5 text-[11px] font-bold transition-all duration-300 sm:text-xs ${
                       active
-                        ? 'border border-slate-200 bg-white text-[#C61A1A] shadow-sm'
+                        ? 'border border-slate-200 bg-white text-slate-900 shadow-sm'
                         : 'border border-transparent text-slate-500 hover:bg-white/70 hover:text-slate-800'
                     }`}
                   >
-                    {active && (
-                      <span className="absolute inset-x-2 top-0 h-0.5 rounded-full bg-[#C61A1A]" />
-                    )}
                     {g.label}
                     <span
                       className={`ml-1.5 font-mono text-[10px] font-extrabold tabular-nums ${
-                        active ? 'text-[#C61A1A]/70' : 'text-slate-400'
+                        active ? 'text-[#C61A1A]' : 'text-slate-400'
                       }`}
                     >
                       {countFor(g.id)}
@@ -164,24 +155,20 @@ export const CaseFiles: React.FC<CaseFilesProps> = ({ studies, onOpenAudit }) =>
                   className="group relative pt-2"
                 >
                   {/* folder tab */}
-                  <span className="absolute left-4 top-0 z-10 inline-flex h-5 items-center rounded-t-lg border border-b-0 border-[#E7DCC6] bg-[#F5EDDD] px-3 font-mono text-[9px] font-extrabold uppercase tracking-[0.16em] text-slate-500 transition-colors duration-300 group-hover:border-red-300 group-hover:bg-[#C61A1A] group-hover:text-white">
+                  <span className="absolute left-4 top-0 z-10 inline-flex h-5 items-center rounded-t-lg border border-b-0 border-[#E7DCC6] bg-[#F5EDDD] px-3 font-mono text-[9px] font-extrabold uppercase tracking-[0.16em] text-slate-500 transition-colors duration-300 group-hover:border-[#9E1414] group-hover:bg-[#C61A1A] group-hover:text-white">
                     {ref}
                   </span>
 
                   <a
                     href={`/case-study/${study.id}`}
                     aria-label={`Open ${study.title}`}
-                    className="relative flex h-full flex-col overflow-hidden rounded-2xl rounded-tl-none border border-[#E7DCC6] bg-[#FCFBF7] shadow-[0_18px_40px_-30px_rgba(15,23,42,0.5)] transition-all duration-300 hover:-translate-y-1.5 hover:border-red-300 hover:shadow-[0_30px_60px_-34px_rgba(198,26,26,0.42)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C61A1A]"
+                    className="relative flex h-full flex-col overflow-hidden rounded-2xl rounded-tl-none border border-[#E7DCC6] bg-[#FCFBF7] shadow-[0_18px_40px_-30px_rgba(15,23,42,0.5)] transition-[box-shadow] duration-300 hover:shadow-[0_34px_64px_-38px_rgba(15,23,42,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C61A1A]"
                   >
-                    <span className="absolute inset-x-0 top-0 z-10 h-0.5 w-0 bg-[#C61A1A] transition-all duration-500 group-hover:w-full" />
-
                     <div className="flex items-center justify-between gap-2 border-b border-[#EFE6D2] bg-[#F8F1E2] px-3.5 py-2">
-                      <span className="shrink-0 font-mono text-[9px] font-extrabold uppercase tracking-widest text-slate-500">
-                        {ref} / {String(studies.length).padStart(2, '0')}
-                      </span>
-                      <span className="truncate text-[9px] font-bold uppercase tracking-wider text-[#C61A1A]">
+                      <span className="truncate text-[9px] font-bold uppercase tracking-wider text-slate-500">
                         {study.category}
                       </span>
+                      <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-slate-400" />
                     </div>
 
                     <div className="flex flex-1 flex-col p-3.5 sm:p-4">
@@ -194,21 +181,14 @@ export const CaseFiles: React.FC<CaseFilesProps> = ({ studies, onOpenAudit }) =>
                               alt=""
                               referrerPolicy="no-referrer"
                               loading="lazy"
-                              className="h-full w-full object-cover saturate-[0.92] transition-transform duration-700 group-hover:scale-[1.04]"
+                              className="h-full w-full object-cover saturate-[0.92] transition-transform duration-700 group-hover:scale-[1.05]"
                             />
-                            <span className="absolute left-2 top-2 rounded-sm bg-white/95 px-1.5 py-0.5 font-mono text-[8px] font-extrabold uppercase tracking-widest text-[#C61A1A] shadow-xs">
+                            <span className="absolute left-2 top-2 rounded-sm bg-white/95 px-1.5 py-0.5 font-mono text-[8px] font-extrabold uppercase tracking-widest text-slate-700 shadow-xs">
                               Exhibit A
                             </span>
-                            <span className="absolute bottom-2 right-2 rounded-sm border border-red-200 bg-white/95 px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-widest text-[#C61A1A]">
-                              Verified
-                            </span>
-                          </div>
-                          <div className="flex items-center justify-between bg-white px-2 py-1.5 font-mono text-[8px] uppercase tracking-widest">
-                            <span className="text-slate-400">Ref · {ref}</span>
-                            <span className="text-[#C61A1A]">{study.results.length} results</span>
                           </div>
                         </div>
-                        <span className="absolute -top-2 left-1/2 h-3.5 w-12 -translate-x-1/2 rotate-[-3deg] border border-red-200/80 bg-red-100/85" />
+                        <span className="absolute -top-2 left-1/2 h-3.5 w-12 -translate-x-1/2 rotate-[-3deg] border border-[#E7DCC6] bg-[#EFE4CD]/90" />
                         <span className="absolute -top-1.5 right-3 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#C61A1A] shadow-[0_2px_4px_rgba(198,26,26,0.4)]" />
                       </div>
 
@@ -219,30 +199,27 @@ export const CaseFiles: React.FC<CaseFilesProps> = ({ studies, onOpenAudit }) =>
                         {study.summary}
                       </p>
 
-                      {/* result stamps */}
+                      {/* measured results */}
                       <div className="mt-3 grid grid-cols-3 gap-1.5">
                         {study.results.slice(0, 3).map((r) => (
                           <div
                             key={r.label}
-                            className="min-w-0 rounded-md border border-dashed border-red-200 bg-red-50/60 px-1.5 py-1.5"
+                            className="min-w-0 border-t border-slate-300 pt-1.5"
                           >
-                            <div className="truncate text-[12px] font-extrabold leading-none tabular-nums text-[#C61A1A] sm:text-[13px]">
+                            <div className="truncate text-[12px] font-extrabold leading-none tabular-nums text-slate-900 sm:text-[13px]">
                               {r.value}
                             </div>
-                            <div className="mt-1 line-clamp-2 text-[8px] font-semibold leading-tight text-slate-500">
+                            <div className="mt-1 line-clamp-2 text-[8px] font-semibold leading-tight text-slate-400">
                               {shortLabel(r.label)}
                             </div>
                           </div>
                         ))}
                       </div>
 
-                      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#EFE6D2] pt-2.5">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[8px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                          <span className="h-1 w-1 rounded-full bg-[#C61A1A]" /> Case closed
-                        </span>
+                      <div className="mt-auto flex items-center justify-end gap-1.5 border-t border-[#EFE6D2] pt-2.5">
                         <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 transition-colors group-hover:text-[#C61A1A]">
                           Open file
-                          <ArrowUpRight className="h-3 w-3" />
+                          <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                         </span>
                       </div>
                     </div>
@@ -261,16 +238,12 @@ export const CaseFiles: React.FC<CaseFilesProps> = ({ studies, onOpenAudit }) =>
               <span className="pointer-events-none absolute -bottom-12 -right-4 select-none text-[170px] font-extrabold leading-none text-white/10">
                 {String(studies.length + 1).padStart(2, '0')}
               </span>
-              <span className="pointer-events-none absolute right-5 top-5 rotate-6 rounded border border-dashed border-white/45 px-2.5 py-1 font-mono text-[8px] font-extrabold uppercase tracking-[0.18em] text-white/75">
-                Awaiting evidence
-              </span>
 
               <div className="relative max-w-lg">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white" /> Next case file
-                </span>
+                <span className="dz-kicker dz-kicker--light">Next case file</span>
                 <h3 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                  Your business could be case file {String(studies.length + 1).padStart(2, '0')}.
+                  Your business could be case file{' '}
+                  <span className="dz-accent-serif">{String(studies.length + 1).padStart(2, '0')}</span>.
                 </h3>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85">
                   Bring us the leak. We will return the evidence: what is broken, what to build

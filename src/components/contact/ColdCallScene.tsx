@@ -30,10 +30,7 @@ export const ColdCallScene: React.FC = () => {
         />
 
         <div className="flex items-center justify-between px-1.5 pb-2.5 font-mono text-[8px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:text-[9px]">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C61A1A]" />
-            Fig. 01 · The cold call
-          </span>
+          <span>Fig. 01 · The cold call</span>
           <span>Desk open · 9:41 am</span>
         </div>
 
@@ -216,7 +213,7 @@ export const ColdCallScene: React.FC = () => {
       </span>
 
       {/* margin note */}
-      <span className="absolute -left-2 top-16 hidden rotate-[-3deg] rounded-sm border border-[#E7DCC6] bg-[#FCFBF7] px-2.5 py-1.5 font-serif text-[11px] italic text-slate-500 shadow-sm md:block">
+      <span className="dz-annot absolute -left-2 top-16 hidden rotate-[-3deg] rounded-sm border border-[#E7DCC6] bg-[#FCFBF7] px-2.5 py-1.5 text-[11px] text-slate-500 shadow-sm md:block">
         “Hi — is now a good time?”
       </span>
     </div>

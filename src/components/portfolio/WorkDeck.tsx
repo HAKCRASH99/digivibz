@@ -65,7 +65,7 @@ export const WorkDeck: React.FC = () => {
             </text>
           </g>
         </svg>
-        <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-red-200/70 sm:h-[360px] sm:w-[360px]" />
+        <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-slate-300 sm:h-[360px] sm:w-[360px]" />
         <div className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-slate-200/80 sm:h-[268px] sm:w-[268px]" />
         <span className="absolute left-2 top-2 h-3 w-3 border-l border-t border-slate-300" />
         <span className="absolute right-2 top-2 h-3 w-3 border-r border-t border-slate-300" />
@@ -179,7 +179,7 @@ export const WorkDeck: React.FC = () => {
       </div>
 
       {/* ------------------------------------------------- deck controls */}
-      <div className="relative mt-1 flex items-center justify-center gap-3">
+      <div className="relative mt-2 flex items-center justify-center">
         <div className="flex items-center gap-1.5" role="tablist" aria-label="Featured work deck">
           {deck.map((study, index) => (
             <button
@@ -195,16 +195,17 @@ export const WorkDeck: React.FC = () => {
             />
           ))}
         </div>
-        <span className="font-mono text-[10px] font-bold tabular-nums text-slate-400">
-          {String(active + 1).padStart(2, '0')}
-          <span className="text-slate-300"> / </span>
-          {String(deck.length).padStart(2, '0')}
-        </span>
       </div>
 
-      <p className="mt-2 text-center text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-        {front.category} · {front.results[0]?.value} {front.results[0]?.label}
-      </p>
+      <motion.p
+        key={front.id}
+        initial={{ opacity: 0, y: 5 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="dz-annot mt-3 text-center text-[15px] leading-snug text-slate-600 sm:text-base"
+      >
+        {front.category} — {front.results[0]?.value} {front.results[0]?.label}
+      </motion.p>
     </div>
   );
 };

@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Check,
-  CheckCircle2,
   Clock,
   Mail,
   Phone,
@@ -65,7 +64,6 @@ export const ContactPage: React.FC = () => {
             className="pointer-events-none absolute right-[5%] top-1/4 -z-10 h-[420px] w-[420px] rounded-full opacity-50 blur-3xl"
             style={{
               background: 'radial-gradient(circle, rgba(198,26,26,0.10) 0%, transparent 70%)',
-              animation: 'dz-drift 14s ease-in-out infinite',
             }}
           />
         )}
@@ -74,18 +72,15 @@ export const ContactPage: React.FC = () => {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
             {/* copy */}
             <div className="space-y-5 lg:col-span-5">
-              <motion.div
-                {...rise(0.05)}
-                className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[#C61A1A] shadow-2xs"
-              >
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C61A1A]" />
-                Contact · Front desk
+              <motion.div {...rise(0.05)}>
+                <span className="dz-kicker">Contact · front desk</span>
               </motion.div>
 
               <WordReveal
                 as="h1"
                 text="Contact Us — Let’s Take Your Business to New Heights"
                 highlight="New Heights"
+                accent="serif"
                 srSuffix=" digital marketing agency"
                 delay={0.12}
                 className="text-3xl font-extrabold leading-[1.14] tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[50px]"
@@ -119,7 +114,7 @@ export const ContactPage: React.FC = () => {
                   href="mailto:hello@digivibz.com"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition-all hover:border-[#C61A1A] hover:text-[#C61A1A] sm:w-auto sm:text-base"
                 >
-                  <Mail className="h-4 w-4 text-[#C61A1A]" />
+                  <Mail className="h-4 w-4 text-slate-400" />
                   <span>hello@digivibz.com</span>
                 </a>
               </motion.div>
@@ -130,7 +125,7 @@ export const ContactPage: React.FC = () => {
                 className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs text-slate-500 sm:text-sm"
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-4 w-4 text-[#C61A1A]" />
+                  <Clock className="h-4 w-4 text-slate-400" />
                   <strong className="text-slate-800">24–48h</strong>&nbsp;first reply
                 </span>
                 <span className="hidden h-4 w-px bg-slate-200 sm:inline" />
@@ -139,7 +134,7 @@ export const ContactPage: React.FC = () => {
                 </span>
                 <span className="hidden h-4 w-px bg-slate-200 sm:inline" />
                 <span className="inline-flex items-center gap-1 font-medium">
-                  <ShieldCheck className="h-4 w-4 text-[#C61A1A]" />
+                  <ShieldCheck className="h-4 w-4 text-slate-400" />
                   No scripts · no pressure
                 </span>
               </motion.div>
@@ -167,12 +162,9 @@ export const ContactPage: React.FC = () => {
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:gap-10 lg:px-8">
           <div className="shrink-0">
             <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-slate-400">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C61A1A]" />
               Desk brief
             </div>
-            <div className="mt-1.5 text-[10px] font-semibold text-slate-400">
-              No scripts · no pressure
-            </div>
+            <div className="mt-1.5 h-px w-16 bg-slate-300" />
           </div>
 
           <div className="grid flex-1 grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
@@ -185,8 +177,7 @@ export const ContactPage: React.FC = () => {
                 <div className="text-2xl font-extrabold leading-none tabular-nums text-slate-900 sm:text-[28px]">
                   {item.value}
                 </div>
-                <div className="mt-1.5 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-slate-500">
-                  <span className="h-1 w-1 rotate-45 bg-[#C61A1A]" />
+                <div className="mt-1.5 text-[9px] font-bold uppercase tracking-widest text-slate-500">
                   {item.label}
                 </div>
               </Reveal>
@@ -218,14 +209,13 @@ export const ContactPage: React.FC = () => {
             {/* ledger */}
             <div className="space-y-5 lg:col-span-6">
               <Reveal>
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C61A1A]">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Why the desk stays busy
-                </div>
+                <span className="dz-kicker">Why the desk stays busy</span>
               </Reveal>
 
               <WordReveal
                 text="Why US Businesses Choose Digivibz Digital Marketing Agency"
                 highlight="Digital Marketing Agency"
+                accent="serif"
                 delay={0.06}
                 className="text-2xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl"
               />
@@ -249,7 +239,7 @@ export const ContactPage: React.FC = () => {
                       <span className="pt-0.5 font-mono text-[9px] font-extrabold tabular-nums text-slate-300">
                         0{i + 1}
                       </span>
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-red-200 bg-red-50 text-[#C61A1A]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400">
                         <Check className="h-3 w-3" />
                       </span>
                       <span className="text-sm leading-relaxed text-slate-700">{reason}</span>
@@ -305,14 +295,12 @@ export const ContactPage: React.FC = () => {
 
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <Reveal>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white">
-              <Phone className="h-3.5 w-3.5" /> The line is open
-            </span>
+            <span className="dz-kicker dz-kicker--light">The line is open</span>
           </Reveal>
           <Reveal delay={0.06}>
             <h2 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl md:text-4xl">
               Contact Our Digital Marketing Agency to Take Your Business to{' '}
-              <span className="underline decoration-white/50 underline-offset-4">New Heights</span>
+              <span className="dz-accent-serif">New Heights</span>
             </h2>
           </Reveal>
           <Reveal

@@ -36,13 +36,12 @@ export const DirectLines: React.FC = () => {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <Reveal>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C61A1A]">
-                <Phone className="h-3.5 w-3.5" /> Direct lines
-              </div>
+              <span className="dz-kicker">Direct lines</span>
             </Reveal>
             <WordReveal
               text="Multiple Ways to Connect With Our Digital Marketing Team"
               highlight="Digital Marketing Team"
+              accent="serif"
               delay={0.08}
               className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl md:text-4xl"
             />
@@ -55,10 +54,7 @@ export const DirectLines: React.FC = () => {
           </div>
 
           <Reveal delay={0.1} className="hidden shrink-0 pb-1 text-right md:block">
-            <div className="font-serif text-sm italic text-slate-500">four lines, one desk</div>
-            <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-              All answered in 24–48h
-            </div>
+            <div className="dz-annot text-[15px] text-slate-500">four lines, one desk</div>
           </Reveal>
         </div>
 
@@ -101,7 +97,7 @@ export const DirectLines: React.FC = () => {
                       className={`flex h-11 w-11 items-center justify-center rounded-full ${
                         red
                           ? 'border border-white/40 bg-white/10 text-white'
-                          : 'border border-slate-300 bg-white text-[#C61A1A]'
+                          : 'border border-slate-300 bg-white text-slate-500'
                       }`}
                     >
                       <Icon className="h-[18px] w-[18px]" />
@@ -122,7 +118,7 @@ export const DirectLines: React.FC = () => {
                     className={`mt-1 block break-words text-sm font-bold ${
                       red
                         ? 'text-white underline decoration-white/45 underline-offset-4'
-                        : 'text-[#C61A1A]'
+                        : 'text-slate-900'
                     }`}
                   >
                     {way.detail}
@@ -160,10 +156,10 @@ export const DirectLines: React.FC = () => {
                       className={`flex h-8 w-8 items-center justify-center rounded-full transition-all ${
                         red
                           ? 'border border-white/50 text-white group-hover:bg-white group-hover:text-[#C61A1A]'
-                          : 'border border-slate-300 text-slate-500 group-hover:border-[#C61A1A] group-hover:bg-[#C61A1A] group-hover:text-white'
+                          : 'border border-slate-300 text-slate-400 group-hover:border-slate-600 group-hover:text-slate-900'
                       }`}
                     >
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
                   </span>
                 </a>
@@ -175,10 +171,10 @@ export const DirectLines: React.FC = () => {
         <Reveal delay={0.16}>
           <div className="mx-auto mt-10 flex max-w-5xl flex-col items-center justify-between gap-2.5 border-y border-dashed border-slate-200 py-3.5 sm:flex-row">
             <span className="inline-flex items-center gap-2 text-[11.5px] font-semibold text-slate-600">
-              <MapPin className="h-3.5 w-3.5 text-[#C61A1A]" />
+              <MapPin className="h-3.5 w-3.5 text-slate-400" />
               Serving B2B businesses across the US
             </span>
-            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#C61A1A]">
+            <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">
               Desk open · 24–48h reply
             </span>
           </div>

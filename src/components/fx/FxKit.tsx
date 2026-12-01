@@ -177,7 +177,9 @@ export const TiltCard: React.FC<{
 
 /**
  * Line-mask word reveal — each word rises out of its own clipping box.
- * `highlight` words render in the brand red.
+ * `highlight` words render in the brand red by default; `accent="serif"`
+ * sets them in italic Instrument Serif instead, which carries emphasis with
+ * the typeface rather than with more colour.
  */
 export const WordReveal: React.FC<{
   text: string;
@@ -187,7 +189,9 @@ export const WordReveal: React.FC<{
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
   /** Screen-reader-only tail kept inside the tag (SEO suffixes). */
   srSuffix?: string;
-}> = ({ text, className, highlight, delay = 0, as = 'h2', srSuffix }) => {
+  /** How highlighted words are emphasised. Defaults to `red`. */
+  accent?: 'red' | 'serif' | 'serif-red';
+}> = ({ text, className, highlight, delay = 0, as = 'h2', srSuffix, accent = 'red' }) => {
   const reduce = useReducedMotion();
   const hot = new Set(
     (highlight ?? '')
@@ -197,6 +201,8 @@ export const WordReveal: React.FC<{
       .map((w) => w.replace(/[^a-z0-9]/g, '')),
   );
   const Tag = as as React.ElementType;
+  const serif = accent === 'serif' || accent === 'serif-red';
+  const red = accent === 'red' || accent === 'serif-red';
   return (
     <Tag className={className} aria-label={text}>
       {text.split(/\s+/).map((word, i) => (
@@ -214,7 +220,9 @@ export const WordReveal: React.FC<{
         >
           <motion.span
             className={`inline-block will-change-transform ${
-              hot.has(word.toLowerCase().replace(/[^a-z0-9]/g, '')) ? 'text-[#C61A1A]' : ''
+              hot.has(word.toLowerCase().replace(/[^a-z0-9]/g, ''))
+                ? `${serif ? 'dz-accent-serif ' : ''}${red ? 'text-[#C61A1A]' : ''}`.trim()
+                : ''
             }`}
             variants={{
               hidden: { y: '112%', opacity: 0 },

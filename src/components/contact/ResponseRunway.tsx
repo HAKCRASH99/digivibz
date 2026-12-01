@@ -1,15 +1,7 @@
 import React from 'react';
-import { Clock, FileText, Search, Target } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { WordReveal } from '../fx/FxKit';
 import { CONTACT_STEPS } from '../../data/contactContent';
-
-const STEP_ICONS = {
-  search: Search,
-  target: Target,
-  file: FileText,
-  clock: Clock,
-} as const;
 
 const TIMES = ['T+0h', 'T+2h', 'T+24h', 'T+48h'];
 
@@ -40,13 +32,12 @@ export const ResponseRunway: React.FC = () => (
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
           <Reveal>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C61A1A]">
-              <Clock className="h-3.5 w-3.5" /> Notes from the desk
-            </div>
+            <span className="dz-kicker">Notes from the desk</span>
           </Reveal>
           <WordReveal
             text="What Happens After You Submit the Form"
             highlight="After You Submit the Form"
+            accent="serif"
             delay={0.08}
             className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl md:text-4xl"
           />
@@ -59,71 +50,57 @@ export const ResponseRunway: React.FC = () => (
         </div>
 
         <Reveal delay={0.1} className="hidden shrink-0 pb-1 text-right md:block">
-          <div className="font-serif text-sm italic text-slate-500">pinned to the studio wall</div>
-          <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-            First reply ≤ 48 hours
-          </div>
+          <div className="dz-annot text-[15px] text-slate-500">pinned to the studio wall</div>
         </Reveal>
       </div>
 
       {/* memo wall */}
       <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-        {CONTACT_STEPS.map((step, i) => {
-          const Icon = STEP_ICONS[step.icon];
-          return (
-            <Reveal key={step.title} delay={i * 0.07} className={`${TILT[i]} transition-transform duration-300 hover:rotate-0`}>
-              <div className="relative flex h-full flex-col rounded-md border border-[#E7DCC6] bg-white px-5 pb-5 pt-7 shadow-[0_16px_30px_-26px_rgba(15,23,42,0.5)]">
-                {/* tape */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute -top-2 left-1/2 h-4 w-16 -translate-x-1/2 border border-[#D8C9AC]/70 bg-[#EFE4CD]/90 ${
-                    i % 2 === 0 ? 'rotate-[-3deg]' : 'rotate-[2deg]'
-                  }`}
-                />
+        {CONTACT_STEPS.map((step, i) => (
+          <Reveal key={step.title} delay={i * 0.07} className={`${TILT[i]} transition-transform duration-300 hover:rotate-0`}>
+            <div className="relative flex h-full flex-col rounded-md border border-[#E7DCC6] bg-white px-5 pb-5 pt-7 shadow-[0_16px_30px_-26px_rgba(15,23,42,0.5)]">
+              {/* tape */}
+              <span
+                aria-hidden="true"
+                className={`absolute -top-2 left-1/2 h-4 w-16 -translate-x-1/2 border border-[#D8C9AC]/70 bg-[#EFE4CD]/90 ${
+                  i % 2 === 0 ? 'rotate-[-3deg]' : 'rotate-[2deg]'
+                }`}
+              />
 
-                <div className="flex items-start justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-sm bg-red-50 px-2 py-1 font-mono text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#C61A1A]">
-                    <span className="h-1 w-1 rounded-full bg-[#C61A1A]" />
-                    {TIMES[i]}
-                  </span>
-                  <span className="rounded-full border-2 border-[#C61A1A]/35 px-2 py-0.5 font-serif text-[13px] font-bold italic leading-none text-[#C61A1A]">
-                    0{i + 1}
-                  </span>
-                </div>
-
-                <span className="mt-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#C61A1A]">
-                  <Icon className="h-4 w-4" />
+              <div className="flex items-start justify-between">
+                <span className="inline-flex items-center border border-[#C61A1A]/45 px-2 py-1 font-mono text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#C61A1A]">
+                  {TIMES[i]}
                 </span>
-
-                <h3 className="mt-3 text-[14px] font-extrabold leading-snug tracking-tight text-slate-900">
-                  {step.heading}
-                </h3>
-                <p className="mt-1.5 flex-1 text-[12px] leading-relaxed text-slate-500">
-                  {step.description}
-                </p>
-
-                <span className="mt-4 inline-flex w-fit items-center border-b border-dashed border-red-300 pb-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                  {step.title.replace(/^Step \d+: /, '')}
+                <span className="dz-annot text-[19px] leading-none text-slate-400">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
               </div>
-            </Reveal>
-          );
-        })}
+
+              <h3 className="mt-5 text-[14px] font-extrabold leading-snug tracking-tight text-slate-900">
+                {step.heading}
+              </h3>
+              <p className="mt-1.5 flex-1 text-[12px] leading-relaxed text-slate-500">
+                {step.description}
+              </p>
+            </div>
+          </Reveal>
+        ))}
       </div>
 
-      {/* handwritten close */}
+      {/* handwritten close — an editorial pull quote, not a second red block */}
       <Reveal delay={0.12} className="mt-10">
-        <div className="flex flex-col items-center justify-center gap-3 rounded-md bg-[#C61A1A] px-5 py-4 text-center sm:flex-row sm:gap-4">
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-[#C61A1A]">
-            5D Growth Framework
-          </span>
-          <p className="text-[12.5px] font-semibold leading-relaxed text-white sm:text-sm">
-            Your business growth becomes{' '}
-            <span className="font-extrabold underline decoration-white/50 underline-offset-4">
-              structured, measurable, and unstoppable.
-            </span>
+        <figure className="relative mx-auto max-w-3xl rounded-md border border-[#E7DCC6] bg-white px-6 py-6 text-center shadow-[0_20px_44px_-38px_rgba(15,23,42,0.5)] sm:px-10">
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-5 left-0 w-[3px] rounded-full bg-[#C61A1A] sm:inset-y-6"
+          />
+          <figcaption className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400">
+            5D Growth Framework · the promise
+          </figcaption>
+          <p className="dz-annot mt-3 text-lg leading-[1.45] text-slate-800 sm:text-[21px]">
+            Your business growth becomes structured, measurable, and unstoppable.
           </p>
-        </div>
+        </figure>
       </Reveal>
     </div>
   </section>

@@ -26,7 +26,7 @@ export const GrowthSketch: React.FC = () => (
       />
 
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pb-1 pt-5">
-        <span className="font-serif text-[13px] italic text-slate-500">Fig. 02 · six months later</span>
+        <span className="dz-annot text-[13px] text-slate-500">Fig. 02 · six months later</span>
         <span className="rotate-[2deg] rounded-sm border border-[#C61A1A]/40 px-2 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.18em] text-[#C61A1A]">
           Field notes · Q3
         </span>
@@ -136,7 +136,7 @@ export const GrowthSketch: React.FC = () => (
               i === 0 ? '-rotate-1' : i === 1 ? 'rotate-[0.8deg]' : '-rotate-[0.6deg]'
             }`}
           >
-            <div className={`font-serif text-xl italic leading-none ${i === 0 ? 'text-[#C61A1A]' : 'text-slate-800'}`}>
+            <div className={`dz-annot text-xl leading-none ${i === 0 ? 'text-[#C61A1A]' : 'text-slate-800'}`}>
               {stat.value}
             </div>
             <div className="mt-1.5 text-[9px] font-semibold uppercase leading-tight tracking-wide text-slate-500">
@@ -147,7 +147,7 @@ export const GrowthSketch: React.FC = () => (
       </div>
     </div>
 
-    <span className="absolute -bottom-3 right-4 hidden rotate-[-4deg] rounded-sm border border-[#E7DCC6] bg-[#FCFBF7] px-2.5 py-1 font-serif text-[10.5px] italic text-slate-500 shadow-sm sm:block">
+    <span className="dz-annot absolute -bottom-3 right-4 hidden rotate-[-4deg] rounded-sm border border-[#E7DCC6] bg-[#FCFBF7] px-2.5 py-1 text-[10.5px] text-slate-500 shadow-sm sm:block">
       measured, not promised
     </span>
   </div>

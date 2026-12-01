@@ -39,14 +39,13 @@ export const BriefDesk: React.FC = () => (
         {/* ------------------------------------------------ left: desk notes */}
         <div className="space-y-5 lg:col-span-5">
           <Reveal>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C61A1A]">
-              <FileText className="h-3.5 w-3.5" /> Intake · Brief IN-01
-            </div>
+            <span className="dz-kicker">Intake · brief IN-01</span>
           </Reveal>
 
           <WordReveal
             text="Get Your Free Growth Audit From Our US Digital Marketing Experts"
             highlight="Digital Marketing Experts"
+            accent="serif"
             delay={0.06}
             className="text-2xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl"
           />
@@ -62,16 +61,12 @@ export const BriefDesk: React.FC = () => (
           <Reveal delay={0.18}>
             <div className="overflow-hidden rounded-2xl border border-[#E7DCC6] bg-[#FCFBF7]">
               <div className="flex items-center justify-between gap-3 border-b border-[#EFE6D2] px-4 py-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C61A1A]" />
-                  What lands in your inbox
-                </span>
-                <span>3 items</span>
+                <span>What lands in your inbox</span>
               </div>
               <ul className="divide-y divide-[#EFE6D2]">
                 {INCLUDED.map(({ icon: Icon, text }, i) => (
                   <li key={text} className="flex items-start gap-3 px-4 py-3">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-red-200 bg-white text-[#C61A1A]">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500">
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                     <span className="flex-1 text-[12.5px] leading-relaxed text-slate-700">
@@ -108,7 +103,7 @@ export const BriefDesk: React.FC = () => (
 
           <Reveal delay={0.28}>
             <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-xs text-slate-600 shadow-2xs">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C61A1A]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
               <span>
                 <strong className="font-bold text-slate-800">Desk hours:</strong> Mon–Fri, 9:00–18:00
                 ET · serving B2B businesses across the US.
@@ -125,7 +120,6 @@ export const BriefDesk: React.FC = () => (
                 Tell Us About Your Business Goals
               </h3>
               <span className="inline-flex items-center gap-1.5 pb-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C61A1A]" />
                 6 fields · ~4 minutes
               </span>
             </div>

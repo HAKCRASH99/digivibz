@@ -76,12 +76,9 @@ export const CoverWall: React.FC = () => (
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <Reveal>
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#C61A1A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C61A1A] animate-pulse" />
-              The Wall · {CASE_STUDIES.length} Live Files
-            </div>
+            <span className="dz-kicker">The wall · {CASE_STUDIES.length} live files</span>
             <p className="mt-3 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-              Different industries. <span className="text-[#C61A1A]">Same growth system.</span>
+              Different industries. <span className="dz-accent-serif">Same growth system.</span>
             </p>
           </div>
         </Reveal>
