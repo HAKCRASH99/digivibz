@@ -46,6 +46,8 @@ export interface Service {
   name: string;
   category: ServiceCategoryId;
   description: string;
+  /** Three concrete things the engagement ships with. */
+  deliverables: string[];
   icon: LucideIcon;
 }
 
@@ -56,6 +58,7 @@ export const SERVICES: Service[] = [
     name: 'Social Media Marketing',
     category: 'growth',
     description: 'Consistent, on-brand social content and campaigns that turn followers into buyers.',
+    deliverables: ['Channel strategy', 'Content calendar', 'Paid social'],
     icon: Share2,
   },
   {
@@ -63,6 +66,7 @@ export const SERVICES: Service[] = [
     name: 'Application Development',
     category: 'web',
     description: 'Fast, reliable mobile apps built around the way your customers actually use them.',
+    deliverables: ['UX flows', 'iOS & Android', 'API integration'],
     icon: Smartphone,
   },
   {
@@ -70,6 +74,7 @@ export const SERVICES: Service[] = [
     name: 'Content Writing',
     category: 'creative',
     description: 'Clear, persuasive copy for every page, post, and campaign in your funnel.',
+    deliverables: ['Landing pages', 'Blog systems', 'Email copy'],
     icon: PenLine,
   },
   {
@@ -77,6 +82,7 @@ export const SERVICES: Service[] = [
     name: 'Online Reputation Management',
     category: 'reputation',
     description: 'Monitor reviews, shape your narrative, and keep customer trust working in your favour.',
+    deliverables: ['Review monitoring', 'Response playbook', 'Crisis plan'],
     icon: ShieldCheck,
   },
   {
@@ -84,6 +90,7 @@ export const SERVICES: Service[] = [
     name: 'Graphic Designing',
     category: 'creative',
     description: 'Identity, collateral, and campaign creative that makes your brand look the part.',
+    deliverables: ['Brand identity', 'Campaign creative', 'Design systems'],
     icon: Palette,
   },
   {
@@ -91,6 +98,7 @@ export const SERVICES: Service[] = [
     name: 'Google My Business',
     category: 'growth',
     description: 'Optimised listings that put you on the map — literally — for local searches.',
+    deliverables: ['Listing setup', 'Review growth', 'Local posts'],
     icon: MapPin,
   },
   {
@@ -98,6 +106,7 @@ export const SERVICES: Service[] = [
     name: 'Web Development',
     category: 'web',
     description: 'Custom builds with clean code, fast load times, and conversion paths baked in.',
+    deliverables: ['Custom build', 'Core Web Vitals', 'Analytics setup'],
     icon: Code2,
   },
   {
@@ -105,6 +114,7 @@ export const SERVICES: Service[] = [
     name: 'Web Designing',
     category: 'web',
     description: 'Interfaces designed to guide attention, reduce friction, and earn the click.',
+    deliverables: ['Wireframes', 'UI design', 'Conversion audit'],
     icon: LayoutTemplate,
   },
   {
@@ -112,6 +122,7 @@ export const SERVICES: Service[] = [
     name: 'Email Marketing',
     category: 'growth',
     description: 'Automated sequences that nurture leads and bring customers back on schedule.',
+    deliverables: ['Lifecycle flows', 'Newsletters', 'Segmentation'],
     icon: Mail,
   },
   {
@@ -119,6 +130,7 @@ export const SERVICES: Service[] = [
     name: 'Video Editing',
     category: 'creative',
     description: 'Scroll-stopping edits for ads, socials, and the story your brand needs to tell.',
+    deliverables: ['Short-form edits', 'Ad creative', 'Motion graphics'],
     icon: Film,
   },
   {
@@ -126,6 +138,7 @@ export const SERVICES: Service[] = [
     name: 'Influencer Marketing',
     category: 'growth',
     description: 'The right voices, matched to your market, with performance you can track.',
+    deliverables: ['Creator matching', 'Campaign ops', 'Performance tracking'],
     icon: Users,
   },
   {
@@ -133,6 +146,7 @@ export const SERVICES: Service[] = [
     name: 'Ai Automation',
     category: 'reputation',
     description: 'AI workflows that handle the repetitive work so your team can focus on closing.',
+    deliverables: ['Workflow audit', 'AI agents', 'CRM automation'],
     icon: Bot,
   },
   {
@@ -140,6 +154,7 @@ export const SERVICES: Service[] = [
     name: 'Google Ads Agency',
     category: 'growth',
     description: 'Search campaigns built to capture existing demand and cut cost per acquisition.',
+    deliverables: ['Search campaigns', 'Bid strategy', 'Conversion tracking'],
     icon: Target,
   },
   {
@@ -147,6 +162,7 @@ export const SERVICES: Service[] = [
     name: 'SEO Services',
     category: 'growth',
     description: 'Technical, on-page, and local SEO that compounds into steady organic traffic.',
+    deliverables: ['Technical SEO', 'On-page SEO', 'Local SEO'],
     icon: Search,
   },
   {
@@ -154,6 +170,7 @@ export const SERVICES: Service[] = [
     name: 'AI SEO Services',
     category: 'growth',
     description: 'AI-assisted research and content systems that scale rankings without scaling headcount.',
+    deliverables: ['AI keyword research', 'Content systems', 'Answer-engine optimization'],
     icon: SearchCheck,
   },
 ];
@@ -180,32 +197,55 @@ export const SERVICE_DETAIL_SLUGS: string[] = [
   'ai-seo-services',
 ];
 
-/** "One system" diagram — inputs on the left, outcomes on the right. */
-export const CONVERGENCE_SERVICES = [
-  'SEO',
-  'Google Ads',
-  'Web Design',
-  'Content',
-  'Social Media',
-  'Automation',
-] as const;
-
-export const CONVERGENCE_OUTCOMES = [
-  'Qualified Leads',
-  'Lower Cost Per Lead',
-  'Revenue Growth',
-] as const;
-
 /** Hero intro paragraph. */
 export const SERVICES_INTRO =
   'From SEO to application development, every service plugs into the same 5D Growth Framework — so your channels, creative, and technology pull in one direction: revenue.';
 
-/** "One system" section copy. */
-export const SYSTEM_COPY = {
-  p1: 'Most agencies hand you a checklist — run some ads here, post some content there — and nothing ever compounds.',
-  p2: 'We connect every service to one framework. Research informs creative, creative feeds the site, the site feeds the campaigns, and the data loops back into all of it.',
-  p3: 'One strategy. One team. One number that matters: revenue.',
-} as const;
+/* ------------------------------------------------------------------
+   The working month — the four-week engagement loop on /services
+   ------------------------------------------------------------------ */
+
+export interface WorkWeek {
+  week: string;
+  title: string;
+  body: string;
+  /** Concrete things that ship during the week. */
+  ships: string[];
+}
+
+export const WORK_WEEK_CYCLE: WorkWeek[] = [
+  {
+    week: '01',
+    title: 'Plan',
+    body: 'The month opens on one strategy call. Priorities are set against pipeline — not against hours, or deliverables ticked off a checklist.',
+    ships: ['Strategy call', 'Priority list', 'Build order'],
+  },
+  {
+    week: '02',
+    title: 'Ship',
+    body: 'The build order goes live across every discipline at once, so campaigns, content, and site changes land as one motion instead of four separate handoffs.',
+    ships: ['Campaigns live', 'Content published', 'Site changes'],
+  },
+  {
+    week: '03',
+    title: 'Read',
+    body: 'Performance is read at the source: which channels, pages, and assets actually put revenue in the pipeline — and which only moved traffic.',
+    ships: ['Revenue report', 'Channel comparison', 'Waste list'],
+  },
+  {
+    week: '04',
+    title: 'Prune',
+    body: 'What stalled gets cut. What moved gets more budget and more craft. The next cycle starts from evidence, not instinct.',
+    ships: ['Budget shifts', 'Creative refresh', 'Next-cycle plan'],
+  },
+];
+
+/** Always-on parts of the engagement, listed beside the week ledger. */
+export const WORK_MONTH_INCLUDES: { title: string; body: string }[] = [
+  { title: 'One plan', body: 'Every discipline works to the same priority list.' },
+  { title: 'One build order', body: 'Channels, creative, and site changes ship together.' },
+  { title: 'One readout', body: 'Pipeline and revenue traced back to the work.' },
+];
 
 /** Closing CTA copy. */
 export const SERVICES_CTA = {
@@ -263,6 +303,8 @@ export const DISCIPLINE_STORY: DisciplineStory[] = [
 export interface ServiceGoal {
   id: string;
   label: string;
+  /** Compact label for preset chips on the build sheet. */
+  short: string;
   icon: LucideIcon;
   note: string;
   /** Recommended service slugs, in suggested order. */
@@ -273,6 +315,7 @@ export const SERVICE_GOALS: ServiceGoal[] = [
   {
     id: 'leads',
     label: 'More qualified leads',
+    short: 'More leads',
     icon: Target,
     note: 'Capture demand that already exists, then turn the website into the closest thing to a salesperson you own.',
     slugs: ['google-ads-agency', 'seo-services', 'web-development'],
@@ -280,6 +323,7 @@ export const SERVICE_GOALS: ServiceGoal[] = [
   {
     id: 'local',
     label: 'Dominate my local market',
+    short: 'Local market',
     icon: MapPin,
     note: 'Own the map pack and the reviews beneath it, so local buyers choose you before they ever call.',
     slugs: ['google-my-business', 'online-reputation-management', 'seo-services'],
@@ -287,6 +331,7 @@ export const SERVICE_GOALS: ServiceGoal[] = [
   {
     id: 'brand',
     label: 'A brand that looks the part',
+    short: 'Brand look',
     icon: Palette,
     note: 'One visual and verbal identity across every channel — designed to make trust the default reaction.',
     slugs: ['graphic-designing', 'social-media-marketing', 'video-editing'],
@@ -294,6 +339,7 @@ export const SERVICE_GOALS: ServiceGoal[] = [
   {
     id: 'launch',
     label: 'Launch a site or app',
+    short: 'Launch a site',
     icon: Rocket,
     note: 'From first wireframe to live product, built around the way your customers actually behave.',
     slugs: ['web-designing', 'web-development', 'application-development'],
@@ -301,6 +347,7 @@ export const SERVICE_GOALS: ServiceGoal[] = [
   {
     id: 'ai',
     label: 'Scale with AI & automation',
+    short: 'AI & automation',
     icon: Bot,
     note: 'Put the repetitive work on rails and surface in AI answers, so growth stops costing more hours.',
     slugs: ['ai-automation', 'ai-seo-services', 'content-writing'],
